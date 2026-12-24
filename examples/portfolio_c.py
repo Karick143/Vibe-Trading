@@ -42,7 +42,7 @@ def signals(root, cutoff):
 
     picks=read('propicks.json')
     screens=picks.get('screens',{})
-    valid_picks=(fresh(picks.get('lastUpdated'),45) and isinstance(screens,dict)
+    valid_picks=(fresh(picks.get('lastUpdated') or picks.get('updated'),45) and isinstance(screens,dict)
                  and any(isinstance(v,list) and v for v in screens.values()))
     research=read('pro-research.json').get('tickers',{})
     insider=read('cache/quiver-insider.json')
